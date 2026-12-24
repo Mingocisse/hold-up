@@ -1,0 +1,11 @@
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cc tests.c -o /tmp/tests && /tmp/tests
+      - run: bash build.sh --build-only
